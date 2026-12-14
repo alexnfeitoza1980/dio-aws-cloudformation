@@ -106,23 +106,13 @@ resultado da validação e implantação, dificuldades e aprendizados. Não incl
 chaves de acesso, tokens, senhas, IDs de conta ou outros dados sensíveis no
 repositório.
 
-## Publicar no GitHub
+## Entregar na DIO
 
-1. Crie no GitHub um repositório **público** e vazio para este projeto.
-2. Na pasta do projeto, inicialize o Git e envie os arquivos:
-
-   ```bash
-   git init
-   git add README.md docs infra
-   git commit -m "Documenta laboratório de AWS CloudFormation"
-   git branch -M main
-   git remote add origin https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git
-   git push -u origin main
-   ```
-
-3. Substitua a URL de exemplo pelo endereço do seu repositório.
-4. Revise o README no GitHub e envie o link na plataforma DIO junto com uma
-   breve descrição do que você praticou.
+Antes de enviar o projeto, complete o registro em
+[`docs/anotacoes.md`](docs/anotacoes.md) com o que você realmente observou nas
+aulas e, se fez a implantação, com os resultados da sua execução. Depois, envie
+o link deste repositório público na plataforma DIO junto com uma breve descrição
+do que você praticou.
 
 ## Referências
 
