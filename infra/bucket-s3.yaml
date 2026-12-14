@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Bucket S3 privado com criptografia, versionamento e bloqueio de acesso publico.
+
+Resources:
+  BucketEstudos:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+
+  PoliticaBucketEstudos:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketEstudos
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: NegarRequisicoesSemHTTPS
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt BucketEstudos.Arn
+              - !Sub "${BucketEstudos.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+Outputs:
+  NomeBucket:
+    Description: Nome do bucket S3 criado pela stack.
+    Value: !Ref BucketEstudos
+  ArnBucket:
+    Description: ARN do bucket S3 criado pela stack.
+    Value: !GetAtt BucketEstudos.Arn
